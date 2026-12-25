@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas Gift 🎄</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Falling Snow Canvas -->
+  <canvas id="snow-canvas"></canvas>
+
+  <!-- Twinkling Fairy Lights -->
+  <ul class="lightrope" aria-hidden="true">
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+    <li></li>
+  </ul>
+
+  <!-- Page Indicator -->
+  <nav class="page-nav" aria-label="Gift pages">
+    <button class="nav-dot active" data-page="1" title="Page 1: Gift Box">1</button>
+    <span class="nav-line"></span>
+    <button class="nav-dot" data-page="2" title="Page 2: Video">2</button>
+    <span class="nav-line"></span>
+    <button class="nav-dot" data-page="3" title="Page 3: Christmas Letter">3</button>
+  </nav>
+
+  <main class="container">
+    <!-- ==================== PAGE 1: GIFT BOX ==================== -->
+    <section id="page-1" class="page active">
+      <div class="card hero-card">
+        <span class="badge">✨ Special Christmas Delivery ✨</span>
+        <h1 class="script-title">Merry Christmas!</h1>
+        <p class="subtitle">I have a little holiday surprise waiting inside for you. Tap the gift box to open it!</p>
+
+        <div class="gift-stage">
+          <button id="gift-box" class="gift-box" aria-label="Open Christmas Gift">
+            <div class="gift-lid">
+              <div class="gift-bow-left"></div>
+              <div class="gift-bow-right"></div>
+              <div class="gift-bow-center"></div>
+            </div>
+            <div class="gift-body">
+              <div class="gift-ribbon-v"></div>
+              <div class="gift-ribbon-h"></div>
+            </div>
+          </button>
+          <p id="gift-hint" class="hint-text">Tap the gift to unwrap 🎁</p>
+        </div>
+
+        <div id="unwrapped-panel" class="unwrapped-panel hidden">
+          <p class="reveal-text">🎄 Wishing you joy, warmth, and magical moments this Christmas! 🎄</p>
+          <button class="btn btn-gold" data-goto="2">Watch Your Video Surprise →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 2: VIDEO ==================== -->
+    <section id="page-2" class="page">
+      <div class="card video-card">
+        <span class="badge">🎬 Holiday Memory</span>
+        <h2 class="script-title">A Special Video For You</h2>
+        <p class="subtitle">Sit back, press play, and enjoy this Christmas moment.</p>
+
+        <div class="video-frame">
+          <video id="christmas-video" controls playsinline preload="metadata">
+            <!-- Put your own video.mp4 in this folder, or pick one using the button below -->
+            <source src="./video_2026-12-25_09-47-34.mp4" type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
+
+          <!-- Overlay shown if video.mp4 is not found yet -->
+          <div id="video-placeholder" class="video-placeholder hidden">
+            <div class="placeholder-icon">🎥</div>
+            <h3>Add Your Christmas Video</h3>
+            <p>Drop a file named <code>video.mp4</code> into this folder to play your video here.</p>
+          </div>
+        </div>
+
+        <div class="page-actions">
+          <button class="btn btn-outline" data-goto="1">← Back</button>
+          <button class="btn btn-gold" data-goto="3">Read My Letter →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PAGE 3: CHRISTMAS LETTER ==================== -->
+    <section id="page-3" class="page">
+      <div class="card letter-card">
+        <span class="badge">💌 The Heart</span>
+        <h2 class="script-title">My Christmas Wish</h2>
+
+        <div class="letter-paper">
+          <p class="letter-greeting">Dear Special Someone,</p>
+          <p>
+            Merry Christmas! Thank you for being such a wonderful part of my life.
+            May this festive season bring you endless happiness, cozy nights,
+            warm laughter, and all the love your heart can hold.
+          </p>
+          <p>
+            No matter how busy the year gets, I hope you always remember how
+            appreciated and special you are. Here’s to more beautiful memories
+            together in the coming year!
+          </p>
+          <p class="letter-sign">With love &amp; warm wishes,<br /><span>Your Secret Santa 🎅</span></p>
+        </div>
+
+        <div class="hug-box">
+          <button id="sparkle-btn" class="btn btn-crimson">✨ Send Christmas Sparkles</button>
+          <span id="sparkle-count" class="sparkle-count"></span>
+        </div>
+
+        <div class="page-actions">
+          <button class="btn btn-outline" data-goto="2">← Back to Video</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
